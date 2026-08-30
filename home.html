@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InkSpire</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fce4ec;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(to right, #f48fb1, #f06292);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            font-size: 36px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        nav {
+            background: #d81b60;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #f48fb1;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            text-align: center;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: scale(1.08);
+        }
+        .card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .button {
+            display: inline-block;
+            background: #f06292;
+            color: white;
+            text-align: center;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+            font-size: 18px;
+            transition: background 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        .button:hover {
+            background: #d81b60;
+        }
+        .writing-section textarea, .writing-section input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        .saved-stories {
+            margin-top: 20px;
+        }
+        .story-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .story-item img {
+            max-width: 100%;
+            height: auto;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+        footer {
+            background: #d81b60;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        InkSpire
+    </header>
+    <nav>
+        <a href="#books">Books</a>
+        <a href="#stories">Stories</a>
+        <a href="#write">Start Writing</a>
+        <a href="#community">Community</a>
+    </nav>
+    <div class="container">
+        <h2>Featured Books</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://jonaxxstories.com/wp-content/uploads/2020/08/until_he_returned.jpg" alt="Until He Returned Book">
+                <h3>Until He Returned</h3>
+                <p>Klare’s journey of self-discovery after learning that the man she thought was her father is not her biological parent. Torn between her love for her family and the desire to uncover her true identity, she faces the return of a past love that challenges her beliefs and decisions. Will she fight for love or let go?
+                    <br><br>
+                    <br> -Written by Jonaxx <br>
+                </p>
+            </div>
+            <div class="card">
+                <img src="https://jonaxxstories.com/wp-content/uploads/2020/08/until_he_was_gone.jpg" alt="Until He Was Gone Book">
+                <h3>Until He Was Gone</h3>
+                <p>Until He Was Gone," the first book in Jonaxx's "Until" trilogy, follows Klare Montefalco, a young woman from a wealthy and influential family, as she navigates a seemingly perfect life and the unexpected events that disrupt it.
+                    <br> <br>
+                    <br> -Written by Jonaxx <br>
+                </p>
+            </div>
+            <div class="card">
+                <img src="https://media.karousell.com/media/photos/products/2023/6/29/baka_sakali_book_1_by_jonaxx_1688010113_ede78a01_progressive.jpg" alt="Bakasakali Book">
+                <h3>Baka Sakali</h3>
+                <p>Love is like gambling. When you're sure you love someone, you'll give everything. The problem is, you don't know if you'll get anything back or not. Some are lucky to get more than expected, but others end up with tears after losing. But still, just like gambling, even with no certainty, many still fall in love, many still take the risk. Because... Maybe. Maybe.
+                    
+                    
+                                        <br>  <br>
+            <br> -Written by Jonaxx <br>
+                </p>
+                    
+                    
+                    
+                  
+            </div>
+        </div>
+        <h2 id="write">Start Writing</h2>
+        <div class="writing-section">
+            <textarea id="storyInput" placeholder="Write your story here..."></textarea>
+            <input type="file" id="storyImage" accept="image/*">
+            <button class="button" onclick="saveStory()">Save Story</button>
+        </div>
+        <div class="saved-stories" id="savedStories">
+            <h2>Saved Stories</h2>
+        </div>
+    </div>
+    <footer>
+        &copy; 2025 Reading & Writing Hub. All Rights Reserved.
+    </footer>
+    <script>
+        function saveStory() {
+            const story = document.getElementById('storyInput').value.trim();
+            const imageInput = document.getElementById('storyImage');
+            const savedStories = document.getElementById('savedStories');
+            if (!story) {
+                alert('Please write something first.');
+                return;
+            }
+            const storyItem = document.createElement('div');
+            storyItem.classList.add('story-item');
+            storyItem.innerHTML = `<p>${story}</p>`;
+            if (imageInput.files.length > 0) {
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(imageInput.files[0]);
+                storyItem.appendChild(img);
+            }
+            savedStories.appendChild(storyItem);
+            document.getElementById('storyInput').value = '';
+            imageInput.value = '';
+            alert('Your story has been saved!');
+        }
+    </script>
+</body>
+</html>
